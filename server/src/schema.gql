@@ -1,0 +1,113 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthResponse {
+  token: String!
+  user: User!
+}
+
+type Comment {
+  _id: ID!
+  author: User!
+  content: String!
+  createdAt: DateTime!
+  parentComment: Comment
+  post: Post!
+  updatedAt: DateTime!
+}
+
+input CreateCommentInput {
+  content: String!
+  parentCommentId: ID
+  postId: ID!
+}
+
+input CreatePostInput {
+  content: String!
+  images: [String!]
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  createComment(input: CreateCommentInput!): Comment!
+  createPost(input: CreatePostInput!): Post!
+  deleteComment(id: ID!): Boolean!
+  deletePost(id: ID!): Boolean!
+  followUser(userId: ID!): User!
+  likePost(postId: ID!): Post!
+  login(input: LoginInput!): AuthResponse!
+  register(input: RegisterInput!): AuthResponse!
+  unfollowUser(userId: ID!): User!
+  updateComment(id: ID!, input: UpdateCommentInput!): Comment!
+  updatePost(id: ID!, input: UpdatePostInput!): Post!
+  updateProfile(input: UpdateProfileInput!): User!
+}
+
+type Post {
+  _id: ID!
+  author: User!
+  commentCount: Float!
+  content: String!
+  createdAt: DateTime!
+  images: [String!]!
+  likes: [User!]!
+  updatedAt: DateTime!
+}
+
+type Query {
+  comment(id: ID!): Comment!
+  commentReplies(parentCommentId: ID!): [Comment!]!
+  commentsByPost(postId: ID!): [Comment!]!
+  isLiked(postId: ID!): Boolean!
+  me: User!
+  post(id: ID!): Post!
+  posts(limit: Int = 20, skip: Int = 0): [Post!]!
+  postsByUser(userId: ID!): [Post!]!
+  user(id: ID!): User!
+  userByUsername(username: String!): User!
+  users: [User!]!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+  username: String!
+}
+
+input UpdateCommentInput {
+  content: String
+}
+
+input UpdatePostInput {
+  content: String
+  images: [String!]
+}
+
+input UpdateProfileInput {
+  avatar: String
+  bio: String
+  coverImage: String
+}
+
+type User {
+  _id: ID!
+  avatar: String
+  bio: String
+  coverImage: String
+  createdAt: DateTime!
+  email: String!
+  followers: [String!]!
+  following: [String!]!
+  updatedAt: DateTime!
+  username: String!
+}
